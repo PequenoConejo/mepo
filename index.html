@@ -24,20 +24,20 @@
 
   <main>
     <section id="home" class="hero" aria-label="Блок приветствия">
-      <div class="container hero-content">
-        <div class="hero-text">
+      <div class="hero-media">
+        <video class="hero-video" autoplay muted loop playsinline>
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+          Ваш браузер не поддерживает воспроизведение видео.
+        </video>
+      </div>
+      <div class="overlay" aria-label="Заголовок поверх видео">
+        <div class="overlay-content container">
           <h1>Профессиональное видеопортфолио</h1>
-          <p>Я снимаю мероприятия, репортажи, бренд-видеоролики и подбираю визуальную концепцию под вашу историю.</p>
+          <p>Я снимаю мероприятия, рилсы, бренд-видео и подбираю визуальную концепцию под вашу историю.</p>
           <div class="cta-row">
             <a class="btn" href="#portfolio">Посмотреть портфолио</a>
             <a class="btn ghost" href="#contact">Заказать звонок</a>
           </div>
-        </div>
-        <div class="hero-video" aria-label="Галерея-заглушка">
-          <video controls muted playsinline loop>
-            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
-            Ваш браузер не поддерживает воспроизведение видео.
-          </video>
         </div>
       </div>
     </section>
@@ -46,6 +46,9 @@
       <div class="container">
         <h2>Портфолио</h2>
         <p class="subtitle">Фильтруйте по категориям: съемка мероприятий, рилсы, имиджевые ролики и др.</p>
+        <div style="margin:8px 0 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <a id="download-pdf" class="btn" href="assets/portfolio.pdf" download>Скачать портфолио (PDF)</a>
+        </div>
         <div class="filters" role="group" aria-label="Фильтры портфолио">
           <button class="filter-btn active" data-filter="all">Все</button>
           <button class="filter-btn" data-filter="event">Съемка мероприятий</button>
@@ -53,46 +56,24 @@
           <button class="filter-btn" data-filter="brand">Имиджевые ролики</button>
         </div>
         <div class="portfolio-grid" id="portfolio-grid">
-          <!-- Примеры карточек с заглушками -->
-          <div class="portfolio-item" data-category="event">
+          <div class="portfolio-item" data-category="event" data-case-title="Корпоративное мероприятие — 2026" data-goal="Зафиксировать ключевые моменты и создать монтаж для итогового видеоролика." data-tags="монтаж, режиссирование, цветокорекция" data-media-type="gallery" data-media-photos="https://picsum.photos/seed/ev1/600/400,https://picsum.photos/seed/ev1a/600/400">
             <img src="https://picsum.photos/seed/ev1/600/400" alt="Описание проекта 1">
             <div class="item-info">
-              <h3>Событие: корпоратив</h3>
+              <h3>Корпоративное мероприятие</h3>
               <span class="tag">Съемка мероприятий</span>
             </div>
           </div>
-          <div class="portfolio-item" data-category="reels">
+          <div class="portfolio-item" data-category="reels" data-case-title="Рилс: запуск сезона" data-goal="Создать короткий клип для соцсетей" data-tags="монтаж, цветокорекция" data-media-type="video" data-media-src="https://www.w3schools.com/html/mov_bbb.mp4">
             <img src="https://picsum.photos/seed/reels1/600/400" alt="Описание проекта 2">
             <div class="item-info">
-              <h3>Рилс: модный запуск</h3>
+              <h3>Рилс: запуск</h3>
               <span class="tag">Рилсы</span>
             </div>
           </div>
-          <div class="portfolio-item" data-category="brand">
+          <div class="portfolio-item" data-category="brand" data-case-title="Имиджевый ролик бренда" data-goal="Создать концепцию визуального образа бренда" data-tags="монтаж, цветокорекция, режиссирование" data-media-type="gallery" data-media-photos="https://picsum.photos/seed/brand1/600/400,https://picsum.photos/seed/brand2/600/400,https://picsum.photos/seed/brand3/600/400">
             <img src="https://picsum.photos/seed/brand1/600/400" alt="Описание проекта 3">
             <div class="item-info">
-              <h3>Имиджевый ролик бренда</h3>
-              <span class="tag">Имиджевые ролики</span>
-            </div>
-          </div>
-          <div class="portfolio-item" data-category="event">
-            <img src="https://picsum.photos/seed/ev2/600/400" alt="Описание проекта 4">
-            <div class="item-info">
-              <h3>Съемка свадьбы</h3>
-              <span class="tag">Съемка мероприятий</span>
-            </div>
-          </div>
-          <div class="portfolio-item" data-category="reels">
-            <img src="https://picsum.photos/seed/reels2/600/400" alt="Описание проекта 5">
-            <div class="item-info">
-              <h3>Рилс: креатив</h3>
-              <span class="tag">Рилсы</span>
-            </div>
-          </div>
-          <div class="portfolio-item" data-category="brand">
-            <img src="https://picsum.photos/seed/brand2/600/400" alt="Описание проекта 6">
-            <div class="item-info">
-              <h3>Имидж бренда: концепт</h3>
+              <h3>Имидж бренда</h3>
               <span class="tag">Имиджевые ролики</span>
             </div>
           </div>
@@ -131,7 +112,7 @@
             <ul>
               <li>много локаций</li>
               <li>неограниченная продолжительность съемки</li>
-              <li>финальный монтаж, коре и цветокор</li>
+              <li>финальный монтаж, цветокорр и т.д.</li>
             </ul>
             <a href="#contact" class="btn">Заказать</a>
           </div>
@@ -176,10 +157,13 @@
     </div>
   </footer>
 
-  <div id="lightbox" class="lightbox" aria-hidden="true">
-    <div class="lightbox-content">
-      <button class="lightbox-close" aria-label="Закрыть">×</button>
-      <div id="lightbox-media"></div>
+  <div id="case-modal" class="modal" aria-hidden="true" role="dialog" aria-label="Детали кейса">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Закрыть">×</button>
+      <h3 id="case-title"></h3>
+      <div id="case-media" class="case-media"></div>
+      <p id="case-goal" class="case-goal"></p>
+      <div id="case-tags" class="case-tags"></div>
     </div>
   </div>
 
