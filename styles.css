@@ -1,0 +1,68 @@
+/* Общие стили */
+:root{
+  --bg: #0b0f14;
+  --fg: #f5f7fa;
+  --muted: #a6b0bb;
+  --accent: #7bd389;
+  --card: #1e252e;
+  --shadow: rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#0c1117;color:#e9eef3;font-family:Inter, system-ui, -apple-system, Arial}
+.container{width: min(1100px, 92%); margin:0 auto}
+.site-header{position:sticky; top:0; z-index:100; background:rgba(12,17,23,0.92); border-bottom:1px solid #243040}
+.header-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+.brand{font-weight:700; letter-spacing:.4px}
+.main-nav{display:flex; gap:18px}
+.main-nav a{color:#e8f0f7; text-decoration:none; font-weight:600; font-size:14px; opacity:.95}
+.main-nav a:hover{opacity:1; color:#fff}
+.hero{padding:60px 0; background: radial-gradient(circle at 20% -10%, rgba(123,211,137,.15), transparent 40%), #0b1117}
+.hero-content{display:grid; grid-template-columns: 1.05fr 0.95fr; gap:40px; align-items:center}
+.hero h1{font-size:40px; margin:0 0 12px}
+.hero p{color:var(--muted); font-size:16px; line-height:1.6; max-width:560px}
+.cta-row{display:flex; gap:14px; margin-top:6px}
+.btn{background:#1e9b6f; color:white; padding:12px 22px; border-radius:6px; text-decoration:none; font-weight:700; display:inline-block}
+.btn.ghost{background:transparent; border:1px solid #1e9b6f; color:#9de1c2}
+.hero-video video{ width:100%; height:auto; border-radius:8px; box-shadow:0 6px 20px rgba(0,0,0,.4)}
+@media (max-width: 900px){
+  .hero-content{grid-template-columns:1fr; text-align:left}
+  .hero h1{font-size:32px}
+}
+.section{padding:60px 0}
+.portfolio{padding-bottom:40px}
+.portfolio h2{font-size:28px; margin-bottom:8px}
+.subtitle{color:#aab6c4; margin-top:0; margin-bottom:16px}
+.filters{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px}
+.filter-btn{border:1px solid #2b3a4f; background:#1b2430; color:#dbe6f6; padding:8px 12px; border-radius:999px; cursor:pointer}
+.filter-btn.active{ background:#2b3a4f; color:#fff; border-color:#2b3a4f }
+.portfolio-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap:16px }
+.portfolio-item{ position:relative; overflow:hidden; border-radius:10px; background:#111; cursor:pointer; box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.portfolio-item img{ width:100%; height:180px; object-fit:cover; display:block; }
+.item-info{ position:absolute; left:0; right:0; bottom:0; padding:10px; background:linear-gradient(transparent, rgba(0,0,0,.7)); color:white}
+.item-info h3{ margin:0 0 4px; font-size:16px }
+.tag{ background: rgba(123,217,137,.9); color:#113; padding:4px 8px; border-radius:999px; font-size:12px; font-weight:700 }
+.pricing{ background:#0a0f14; padding:60px 0}
+.pricing-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:20px; }
+.price-card{ background:#121923; border:1px solid #2a3246; border-radius:12px; padding:20px; text-align:left }
+.price-card h3{ margin:0 0 8px; font-size:20px }
+.price{ font-size:28px; font-weight:800; color:#e8f3e0; margin:6px 0 12px }
+.price-card ul{ padding-left:18px; color:#cbd9e0; margin:0 0 12px }
+.about{ padding:60px 0; background:#0a0f14 }
+.about p{ max-width:800px; color:#d3dde7 }
+.contact{ padding:60px 0; }
+.contact-form{ display:grid; gap:12px; grid-template-columns:1fr 1fr; align-items:start; }
+.contact-form label{ display:flex; flex-direction:column; gap:6px; color:#d4dde8 }
+.contact-form input, .contact-form textarea{ padding:10px; border:1px solid #2a3246; background:#0e1620; color:#e9eef3; border-radius:6px; min-height:40px }
+.contact-form textarea{ min-height:120px; resize:vertical }
+@media (max-width: 800px){
+  .contact-form{ grid-template-columns: 1fr; }
+}
+.site-footer{ background: #0b1117; border-top:1px solid #1f2a36; padding:20px 0; color:#9eb0c7; text-align:center }
+.lightbox{ position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.8); display:flex; align-items:center; justify-content:center; visibility:hidden; opacity:0; transition:.2s; }
+.lightbox[aria-hidden="false"]{ visibility:visible; opacity:1 }
+.lightbox-content{ background:#111; padding:20px; border-radius:8px; max-width:90%; max-height:80%; overflow:auto; position:relative }
+.lightbox-close{ position:absolute; top:8px; right:8px; background:#222; color:#fff; border:0; border-radius:4px; padding:6px 8px; cursor:pointer }
+@media (max-width: 600px){
+  .hero h1{ font-size:28px }
+  .portfolio-grid{ grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+}

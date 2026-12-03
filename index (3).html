@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Видеограф — портфолио</title>
+  <meta name="description" content="Одностраничный сайт-портфолио видеографа с разделами портфолио, прайсом и контактами" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" aria-label="Главная навигация">
+    <div class="container header-inner">
+      <div class="brand">Ваше Имя — видеограф</div>
+      <nav class="main-nav" aria-label="Навигация по сайту">
+        <a href="#home">Домой</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#pricing">Прайс</a>
+        <a href="#contact">Контакты</a>
+        <a href="#about">О себе</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero" aria-label="Блок приветствия">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <h1>Профессиональное видеопортфолио</h1>
+          <p>Я снимаю мероприятия, репортажи, бренд-видеоролики и подбираю визуальную концепцию под вашу историю.</p>
+          <div class="cta-row">
+            <a class="btn" href="#portfolio">Посмотреть портфолио</a>
+            <a class="btn ghost" href="#contact">Заказать звонок</a>
+          </div>
+        </div>
+        <div class="hero-video" aria-label="Галерея-заглушка">
+          <video controls muted playsinline loop>
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+            Ваш браузер не поддерживает воспроизведение видео.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="portfolio" aria-label="Портфолио">
+      <div class="container">
+        <h2>Портфолио</h2>
+        <p class="subtitle">Фильтруйте по категориям: съемка мероприятий, рилсы, имиджевые ролики и др.</p>
+        <div class="filters" role="group" aria-label="Фильтры портфолио">
+          <button class="filter-btn active" data-filter="all">Все</button>
+          <button class="filter-btn" data-filter="event">Съемка мероприятий</button>
+          <button class="filter-btn" data-filter="reels">Рилсы</button>
+          <button class="filter-btn" data-filter="brand">Имиджевые ролики</button>
+        </div>
+        <div class="portfolio-grid" id="portfolio-grid">
+          <!-- Примеры карточек с заглушками -->
+          <div class="portfolio-item" data-category="event">
+            <img src="https://picsum.photos/seed/ev1/600/400" alt="Описание проекта 1">
+            <div class="item-info">
+              <h3>Событие: корпоратив</h3>
+              <span class="tag">Съемка мероприятий</span>
+            </div>
+          </div>
+          <div class="portfolio-item" data-category="reels">
+            <img src="https://picsum.photos/seed/reels1/600/400" alt="Описание проекта 2">
+            <div class="item-info">
+              <h3>Рилс: модный запуск</h3>
+              <span class="tag">Рилсы</span>
+            </div>
+          </div>
+          <div class="portfolio-item" data-category="brand">
+            <img src="https://picsum.photos/seed/brand1/600/400" alt="Описание проекта 3">
+            <div class="item-info">
+              <h3>Имиджевый ролик бренда</h3>
+              <span class="tag">Имиджевые ролики</span>
+            </div>
+          </div>
+          <div class="portfolio-item" data-category="event">
+            <img src="https://picsum.photos/seed/ev2/600/400" alt="Описание проекта 4">
+            <div class="item-info">
+              <h3>Съемка свадьбы</h3>
+              <span class="tag">Съемка мероприятий</span>
+            </div>
+          </div>
+          <div class="portfolio-item" data-category="reels">
+            <img src="https://picsum.photos/seed/reels2/600/400" alt="Описание проекта 5">
+            <div class="item-info">
+              <h3>Рилс: креатив</h3>
+              <span class="tag">Рилсы</span>
+            </div>
+          </div>
+          <div class="portfolio-item" data-category="brand">
+            <img src="https://picsum.photos/seed/brand2/600/400" alt="Описание проекта 6">
+            <div class="item-info">
+              <h3>Имидж бренда: концепт</h3>
+              <span class="tag">Имиджевые ролики</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing" aria-label="Прайс">
+      <div class="container">
+        <h2>Прайс</h2>
+        <p class="subtitle">Стандартные пакеты для разных форматов и задач. Возможна индивидуальная настройка.</p>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <h3>Базовый</h3>
+            <div class="price">15 000 ₽</div>
+            <ul>
+              <li>1 локация</li>
+              <li> up to 4 часов съемки</li>
+              <li>Основной монтаж</li>
+            </ul>
+            <a href="#contact" class="btn">Заказать</a>
+          </div>
+          <div class="price-card">
+            <h3>Стандарт</h3>
+            <div class="price">35 000 ₽</div>
+            <ul>
+              <li>2 локации</li>
+              <li>до 8 часов съемки</li>
+              <li>Сноска титров и логотипа</li>
+            </ul>
+            <a href="#contact" class="btn">Заказать</a>
+          </div>
+          <div class="price-card">
+            <h3>Премиум</h3>
+            <div class="price">70 000 ₽</div>
+            <ul>
+              <li>много локаций</li>
+              <li>неограниченная продолжительность съемки</li>
+              <li>финальный монтаж, коре и цветокор</li>
+            </ul>
+            <a href="#contact" class="btn">Заказать</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about" aria-label="О себе">
+      <div class="container">
+        <h2>О себе</h2>
+        <p>Привет! Я видеограф с опытом работы на корпоративных и коммерческих проектах. Моя задача — передать атмосферу и идею вашего события через кадр и монтаж.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-label="Контакты">
+      <div class="container">
+        <h2>Связаться</h2>
+        <p class="subtitle">Запросите информацию, чтобы обсудить проект и варианты сотрудничества.</p>
+        <form action="https://formspree.io/f/YOUR-FORM-ID" method="POST" class="contact-form">
+          <label>
+            <span>Ваше имя</span>
+            <input type="text" name="name" placeholder="Иван" required />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            <span>Сообщение</span>
+            <textarea name="message" placeholder="Опишите задачу, даты, формат и т.д." required></textarea>
+          </label>
+          <button type="submit" class="btn">Отправить</button>
+        </form>
+        <p class="note">Пример формы — замените YOUR-FORM-ID на реальный идентификатор Formspree или используйте другой механизм (Netlify Forms, Getform и т.д.).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Ваше Имя. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <div class="lightbox-content">
+      <button class="lightbox-close" aria-label="Закрыть">×</button>
+      <div id="lightbox-media"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
