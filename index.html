@@ -1,170 +1,109 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Видеограф — портфолио</title>
-  <meta name="description" content="Одностраничный сайт-портфолио видеографа с разделами портфолио, прайсом и контактами" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Алексей Вольский — видеограф</title>
+<meta name="description" content="Съёмка мероприятий, рилсы и имиджевые ролики. Портфолио, цены, контакты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header" aria-label="Главная навигация">
-    <div class="container header-inner">
-      <div class="brand">Ваше Имя — видеограф</div>
-      <nav class="main-nav" aria-label="Навигация по сайту">
-        <a href="#home">Домой</a>
-        <a href="#portfolio">Портфолио</a>
-        <a href="#pricing">Прайс</a>
-        <a href="#contact">Контакты</a>
-        <a href="#about">О себе</a>
-      </nav>
-    </div>
-  </header>
+<a class="skip" href="#portfolio">К портфолио</a>
+<header class="site-header">
+  <a class="logo" href="#home" aria-label="На главную">Вольский<span>.film</span></a>
+  <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span></button>
+  <nav id="nav" aria-label="Основная навигация">
+    <a href="#home">Домой</a><a href="#portfolio">Портфолио</a><a href="#pricing">Прайс</a><a href="#contact">Контакты</a><a href="#about">О себе</a>
+  </nav>
+</header>
 
-  <main>
-    <section id="home" class="hero" aria-label="Блок приветствия">
-      <div class="hero-media">
-        <video class="hero-video" autoplay muted loop playsinline>
-          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
-          Ваш браузер не поддерживает воспроизведение видео.
-        </video>
-      </div>
-      <div class="hero-content container" aria-label="Заголовок блока">
-        <h1>Профессиональное видеопортфолио</h1>
-        <p>Я снимаю мероприятия, рилсы, бренд-видео и подбираю визуальную концепцию под вашу историю.</p>
-        <div class="cta-row">
-          <a class="btn" href="#portfolio">Посмотреть портфолио</a>
-          <a class="btn ghost" href="#contact">Заказать звонок</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="portfolio" class="portfolio" aria-label="Портфолио">
-      <div class="container">
-        <h2>Портфолио</h2>
-        <p class="subtitle">Фильтруйте по категориям: съемка мероприятий, рилсы, имиджевые ролики и др.</p>
-        <div style="margin:8px 0 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-          <a id="download-pdf" class="btn" href="assets/portfolio.pdf" download>Скачать портфолио (PDF)</a>
-        </div>
-        <div class="filters" role="group" aria-label="Фильтры портфолио">
-          <button class="filter-btn active" data-filter="all">Все</button>
-          <button class="filter-btn" data-filter="event">Съемка мероприятий</button>
-          <button class="filter-btn" data-filter="reels">Рилсы</button>
-          <button class="filter-btn" data-filter="brand">Имиджевые ролики</button>
-        </div>
-        <div class="portfolio-grid" id="portfolio-grid">
-          <div class="portfolio-item" data-category="event" data-case-title="Корпоративное мероприятие — 2026" data-goal="Зафиксировать ключевые моменты и создать монтаж для итогового видеоролика." data-tags="монтаж, режиссирование, цветокорекция" data-media-type="gallery" data-media-photos="https://picsum.photos/seed/ev1/600/400,https://picsum.photos/seed/ev1a/600/400">
-            <img src="https://picsum.photos/seed/ev1/600/400" alt="Описание проекта 1">
-            <div class="item-info">
-              <h3>Корпоративное мероприятие</h3>
-              <span class="tag">Съемка мероприятий</span>
-            </div>
-          </div>
-          <div class="portfolio-item" data-category="reels" data-case-title="Рилс: запуск сезона" data-goal="Создать короткий клип для соцсетей" data-tags="монтаж, цветокорекция" data-media-type="video" data-media-src="https://www.w3schools.com/html/mov_bbb.mp4">
-            <img src="https://picsum.photos/seed/reels1/600/400" alt="Описание проекта 2">
-            <div class="item-info">
-              <h3>Рилс: запуск</h3>
-              <span class="tag">Рилсы</span>
-            </div>
-          </div>
-          <div class="portfolio-item" data-category="brand" data-case-title="Имиджевый ролик бренда" data-goal="Создать концепцию визуального образа бренда" data-tags="монтаж, цветокорекция, режиссирование" data-media-type="gallery" data-media-photos="https://picsum.photos/seed/brand1/600/400,https://picsum.photos/seed/brand2/600/400,https://picsum.photos/seed/brand3/600/400">
-            <img src="https://picsum.photos/seed/brand1/600/400" alt="Описание проекта 3">
-            <div class="item-info">
-              <h3>Имидж бренда</h3>
-              <span class="tag">Имиджевые ролики</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing" class="pricing" aria-label="Прайс">
-      <div class="container">
-        <h2>Прайс</h2>
-        <p class="subtitle">Стандартные пакеты для разных форматов и задач. Возможна индивидуальная настройка.</p>
-        <div class="pricing-grid">
-          <div class="price-card">
-            <h3>Базовый</h3>
-            <div class="price">15 000 ₽</div>
-            <ul>
-              <li>1 локация</li>
-              <li> up to 4 часов съемки</li>
-              <li>Основной монтаж</li>
-            </ul>
-            <a href="#contact" class="btn">Заказать</a>
-          </div>
-          <div class="price-card">
-            <h3>Стандарт</h3>
-            <div class="price">35 000 ₽</div>
-            <ul>
-              <li>2 локации</li>
-              <li>до 8 часов съемки</li>
-              <li>Сноска титров и логотипа</li>
-            </ul>
-            <a href="#contact" class="btn">Заказать</a>
-          </div>
-          <div class="price-card">
-            <h3>Премиум</h3>
-            <div class="price">70 000 ₽</div>
-            <ul>
-              <li>много локаций</li>
-              <li>неограниченная продолжительность съемки</li>
-              <li>финальный монтаж, цветокор</li>
-            </ul>
-            <a href="#contact" class="btn">Заказать</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="about" aria-label="О себе">
-      <div class="container">
-        <h2>О себе</h2>
-        <p>Привет! Я видеограф с опытом работы на корпоративных и коммерческих проектах. Моя задача — передать атмосферу и идею вашего события через кадр и монтаж.</p>
-      </div>
-    </section>
-
-    <section id="contact" class="contact" aria-label="Контакты">
-      <div class="container">
-        <h2>Связаться</h2>
-        <p class="subtitle">Запросите информацию, чтобы обсудить проект и варианты сотрудничества.</p>
-        <form action="https://formspree.io/f/YOUR-FORM-ID" method="POST" class="contact-form">
-          <label>
-            <span>Ваше имя</span>
-            <input type="text" name="name" placeholder="Иван" required />
-          </label>
-          <label>
-            <span>Email</span>
-            <input type="email" name="email" placeholder="you@example.com" required />
-          </label>
-          <label>
-            <span>Сообщение</span>
-            <textarea name="message" placeholder="Опишите задачу, даты, формат и т.д." required></textarea>
-          </label>
-          <button type="submit" class="btn">Отправить</button>
-        </form>
-        <p class="note">Пример формы — замените YOUR-FORM-ID на реальный идентификатор Formspree или используйте другой механизм (Netlify Forms, Getform и т.д.).</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Ваше Имя. Все права защищены.</p>
-    </div>
-  </footer>
-
-  <div id="case-modal" class="modal" aria-hidden="true" role="dialog" aria-label="Детали кейса">
-    <div class="modal-content">
-      <button class="modal-close" aria-label="Закрыть">×</button>
-      <h3 id="case-title"></h3>
-      <div id="case-media" class="case-media"></div>
-      <p id="case-goal" class="case-goal"></p>
-      <div id="case-tags" class="case-tags"></div>
+<main>
+<section id="home" class="hero" aria-labelledby="hero-title">
+  <div class="hero-video">
+    <!-- Замените assets/hero.mp4 и hero-poster.jpg на свои файлы -->
+    <video autoplay muted loop playsinline preload="metadata" poster="assets/placeholder.svg" aria-hidden="true" tabindex="-1">
+      <source src="assets/hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-text">
+    <h1 id="hero-title">Видео, которое запоминают после просмотра</h1>
+    <p>Снимаю мероприятия, рилсы и имиджевые ролики. От идеи до готового монтажа — за 3–7 дней.</p>
+    <div class="cta">
+      <a class="btn" href="#portfolio">Посмотреть портфолио</a>
+      <a class="btn ghost" href="#contact">Заказать звонок</a>
     </div>
   </div>
+</section>
 
-  <script src="script.js"></script>
+<section id="portfolio" class="section" aria-labelledby="pf-title">
+  <div class="row">
+    <div><h2 id="pf-title">Портфолио</h2><p class="lead">Выберите категорию и откройте кейс, чтобы увидеть детали.</p></div>
+    <a class="btn ghost" href="assets/portfolio.pdf" download>Скачать портфолио (PDF)</a>
+  </div>
+  <div class="filters" role="group" aria-label="Фильтр по категориям">
+    <button class="chip active" data-filter="all" aria-pressed="true">Все</button>
+    <button class="chip" data-filter="event" aria-pressed="false">Съемка мероприятий</button>
+    <button class="chip" data-filter="reels" aria-pressed="false">Рилсы</button>
+    <button class="chip" data-filter="brand" aria-pressed="false">Имиджевые ролики</button>
+  </div>
+  <!-- Новый кейс = новая кнопка .card с data-атрибутами -->
+  <div class="grid" id="grid">
+    <button class="card" data-category="event" data-case-title="Конференция TechNord 2025" data-goal="Показать масштаб события и ключевые выступления в ролике на 2 минуты." data-tags="монтаж, мультикамера, звук" data-media-type="video" data-media-src="assets/case1.mp4" data-thumb="assets/placeholder.svg"><img src="assets/placeholder.svg" alt="" loading="lazy"><span class="card-body"><b>Конференция TechNord 2025</b><small>Съемка мероприятий</small></span></button>
+    <button class="card" data-category="reels" data-case-title="Рилсы для кофейни Brew" data-goal="Серия из 6 вертикальных роликов для роста охватов в Instagram." data-tags="вертикальное видео, цветокоррекция, динамичный монтаж" data-media-type="video" data-media-src="assets/case2.mp4" data-thumb="assets/placeholder.svg"><img src="assets/placeholder.svg" alt="" loading="lazy"><span class="card-body"><b>Рилсы для кофейни Brew</b><small>Рилсы</small></span></button>
+    <button class="card" data-category="brand" data-case-title="Имиджевый ролик Nord Build" data-goal="Передать надёжность строительной компании и привлечь B2B-клиентов." data-tags="режиссирование, дрон, цветокоррекция, сценарий" data-media-type="gallery" data-media-photos="assets/placeholder.svg,assets/placeholder.svg,assets/placeholder.svg" data-thumb="assets/placeholder.svg"><img src="assets/placeholder.svg" alt="" loading="lazy"><span class="card-body"><b>Имиджевый ролик Nord Build</b><small>Имиджевые ролики</small></span></button>
+    <button class="card" data-category="event" data-case-title="Свадьба Анны и Марка" data-goal="Эмоциональный клип с живыми репортажными кадрами." data-tags="репортаж, цветокоррекция, монтаж" data-media-type="gallery" data-media-photos="assets/placeholder.svg,assets/placeholder.svg" data-thumb="assets/placeholder.svg"><img src="assets/placeholder.svg" alt="" loading="lazy"><span class="card-body"><b>Свадьба Анны и Марка</b><small>Съемка мероприятий</small></span></button>
+    <button class="card" data-category="reels" data-case-title="Запуск коллекции Linea" data-goal="Тизеры для запуска новой коллекции одежды." data-tags="тизеры, моушн, звук" data-media-type="video" data-media-src="assets/case5.mp4" data-thumb="assets/placeholder.svg"><img src="assets/placeholder.svg" alt="" loading="lazy"><span class="card-body"><b>Запуск коллекции Linea</b><small>Рилсы</small></span></button>
+  </div>
+</section>
+
+<section id="pricing" class="section alt" aria-labelledby="pr-title">
+  <h2 id="pr-title">Прайс</h2>
+  <div class="prices">
+    <article class="plan"><h3>Рилс</h3><p class="price">от 15 000 ₽</p><ul><li>1 вертикальный ролик до 60 сек</li><li>Съёмка 2–3 часа</li><li>Монтаж и звук</li></ul><a class="btn ghost" href="#contact">Выбрать</a></article>
+    <article class="plan featured"><h3>Мероприятие</h3><p class="price">от 40 000 ₽</p><ul><li>Съёмка до 6 часов</li><li>Хайлайт 2–3 минуты</li><li>Цветокоррекция</li><li>Готовность за 5 дней</li></ul><a class="btn" href="#contact">Выбрать</a></article>
+    <article class="plan"><h3>Имиджевый ролик</h3><p class="price">от 90 000 ₽</p><ul><li>Сценарий и раскадровка</li><li>1–2 съёмочных дня</li><li>Дрон, графика, звук</li></ul><a class="btn ghost" href="#contact">Выбрать</a></article>
+  </div>
+</section>
+
+<section id="about" class="section" aria-labelledby="ab-title">
+  <div class="about">
+    <img src="assets/placeholder.svg" alt="Портрет видеографа (замените на своё фото)" loading="lazy">
+    <div><h2 id="ab-title">О себе</h2>
+    <p>Я Алексей, видеограф из Стокгольма. Снимаю уже 8 лет: от камерных историй до корпоративных событий на тысячу гостей.</p>
+    <p>Работаю на кинокамерах, свет и звук привожу свои. С клиентом обсуждаем задачу заранее, чтобы на съёмке не было сюрпризов.</p></div>
+  </div>
+</section>
+
+<section id="contact" class="section alt" aria-labelledby="ct-title">
+  <h2 id="ct-title">Контакты</h2>
+  <p class="lead">Опишите задачу — отвечу в течение дня.</p>
+  <!-- Замените YOUR_FORM_ID на свой endpoint (Formspree/Getform/Netlify Forms) -->
+  <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-netlify="true" name="contact">
+    <label>Имя<input name="name" required autocomplete="name"></label>
+    <label>Email или телефон<input name="contact" required autocomplete="email"></label>
+    <label>Сообщение<textarea name="message" rows="4" required></textarea></label>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+    <button class="btn" type="submit">Отправить</button>
+    <p id="form-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="year"></span> Алексей Вольский</p>
+  <p><a href="mailto:hello@example.com">hello@example.com</a> · <a href="tel:+46000000000">+46 00 000 00 00</a></p>
+</footer>
+
+<dialog id="modal" aria-labelledby="m-title">
+  <button class="close" aria-label="Закрыть окно">×</button>
+  <div id="m-media" class="m-media"></div>
+  <h3 id="m-title"></h3>
+  <p id="m-goal"></p>
+  <ul id="m-tags" class="tags" aria-label="Теги"></ul>
+</dialog>
+<script src="script.js"></script>
 </body>
 </html>
