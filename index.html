@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>МЕРО</title>
+<title>Алексей Вольский — видеограф</title>
 <meta name="description" content="Съёмка мероприятий, рилсы и имиджевые ролики. Портфолио, цены, контакты.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Unbounded:wght@600;800&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#portfolio">К портфолио</a>
 <header class="site-header">
-  <a class="logo" href="#home" aria-label="На главную">MEPO<span>.film</span></a>
+  <a class="logo" href="#home" aria-label="На главную"><i class="rec" aria-hidden="true"></i>Вольский<span>.film</span></a>
   <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span></button>
   <nav id="nav" aria-label="Основная навигация">
     <a href="#home">Домой</a><a href="#portfolio">Портфолио</a><a href="#pricing">Прайс</a><a href="#contact">Контакты</a><a href="#about">О себе</a>
@@ -62,39 +62,52 @@
 <section id="pricing" class="section alt" aria-labelledby="pr-title">
   <h2 id="pr-title">Прайс</h2>
   <div class="prices">
-    <article class="plan"><h3>Рилс</h3><p class="price">от 15 000 ₽</p><ul><li>1 вертикальный ролик до 60 сек</li><li>Съёмка 2–3 часа</li><li>Монтаж и звук</li></ul><a class="btn ghost" href="#contact">Выбрать</a></article>
-    <article class="plan featured"><h3>Мероприятие</h3><p class="price">от 40 000 ₽</p><ul><li>Съёмка до 6 часов</li><li>Хайлайт 2–3 минуты</li><li>Цветокоррекция</li><li>Готовность за 5 дней</li></ul><a class="btn" href="#contact">Выбрать</a></article>
-    <article class="plan"><h3>Имиджевый ролик</h3><p class="price">от 90 000 ₽</p><ul><li>Сценарий и раскадровка</li><li>1–2 съёмочных дня</li><li>Дрон, графика, звук</li></ul><a class="btn ghost" href="#contact">Выбрать</a></article>
+    <article class="plan"><h3>Рилс</h3><p class="price">от 15 000 ₽</p><ul><li>1 вертикальный ролик до 60 сек</li><li>Съёмка 2–3 часа</li><li>Монтаж и звук</li></ul><button class="btn ghost" type="button" data-order="reel">Заказать</button></article>
+    <article class="plan featured"><h3>Мероприятие</h3><p class="price">от 40 000 ₽</p><ul><li>Съёмка до 6 часов</li><li>Хайлайт 2–3 минуты</li><li>Цветокоррекция</li><li>Готовность за 5 дней</li></ul><button class="btn" type="button" data-order="event">Заказать</button></article>
+    <article class="plan"><h3>Имиджевый ролик</h3><p class="price">от 90 000 ₽</p><ul><li>Сценарий и раскадровка</li><li>1–2 съёмочных дня</li><li>Дрон, графика, звук</li></ul><button class="btn ghost" type="button" data-order="brand">Заказать</button></article>
   </div>
+  <p class="calc-cta"><button class="btn" id="calc-open" type="button">Рассчитать под вашу задачу</button></p>
 </section>
 
 <section id="about" class="section" aria-labelledby="ab-title">
   <div class="about">
     <img src="assets/placeholder.svg" alt="Портрет видеографа (замените на своё фото)" loading="lazy">
     <div><h2 id="ab-title">О себе</h2>
-    <p>Я Дмитрий, видеограф из Санкт-Петербурга. Снимаю уже 6 лет: от камерных историй до корпоративных событий на тысячу гостей.</p>
-    <p>Работаю на кинокамерах, свет и звук привожу свои. С клиентом обсуждаем задачу заранее, чтобы на съёмке не было сюрпризов.</p></div>
+    <p>Я Алексей, видеограф из Стокгольма. Снимаю уже 8 лет: от камерных историй до корпоративных событий на тысячу гостей.</p>
+    <p>Работаю на кинокамерах, свет и звук привожу свои. С клиентом обсуждаем задачу заранее, чтобы на съёмке не было сюрпризов.</p>
+    <ul class="facts"><li>Работаю по договору</li><li>По запросу — акт выполненных работ и чек</li><li>Свои камеры, свет и звук</li></ul></div>
   </div>
 </section>
 
 <section id="contact" class="section alt" aria-labelledby="ct-title">
-  <h2 id="ct-title">Контакты</h2>
-  <p class="lead">Опишите задачу — отвечу в течение дня.</p>
-  <!-- Замените YOUR_FORM_ID на свой endpoint (Formspree/Getform/Netlify Forms) -->
-  <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-netlify="true" name="contact">
-    <label>Имя<input name="name" required autocomplete="name"></label>
-    <label>Email или телефон<input name="contact" required autocomplete="email"></label>
-    <label>Сообщение<textarea name="message" rows="4" required></textarea></label>
-    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
-    <button class="btn" type="submit">Отправить</button>
-    <p id="form-status" role="status" aria-live="polite"></p>
-  </form>
+  <div class="contact-wrap">
+    <aside class="contact-info">
+      <span class="rec-badge"><i class="rec" aria-hidden="true"></i>На связи</span>
+      <h2 id="ct-title">Контакты</h2>
+      <p class="lead">Опишите задачу — отвечу в течение дня.</p>
+      <ul class="facts"><li><a href="mailto:hello@example.com">hello@example.com</a></li><li><a href="tel:+46000000000">+46 00 000 00 00</a></li></ul>
+    </aside>
+    <!-- Замените YOUR_FORM_ID на свой endpoint (Formspree/Getform/Netlify Forms) -->
+    <form id="contact-form" class="fancy" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-netlify="true" name="contact">
+      <fieldset class="topics"><legend>Что снимаем?</legend>
+        <label class="topic"><input type="radio" name="topic" value="Рилс" data-key="reel"><span>Рилс</span></label>
+        <label class="topic"><input type="radio" name="topic" value="Мероприятие" data-key="event"><span>Мероприятие</span></label>
+        <label class="topic"><input type="radio" name="topic" value="Имиджевый ролик" data-key="brand"><span>Имиджевый ролик</span></label>
+      </fieldset>
+      <div class="field"><input id="f-name" name="name" placeholder=" " required autocomplete="name"><label for="f-name">Имя</label></div>
+      <div class="field"><input id="f-contact" name="contact" placeholder=" " required autocomplete="email"><label for="f-contact">Email или телефон</label></div>
+      <div class="field"><textarea id="f-msg" name="message" rows="5" placeholder=" " required></textarea><label for="f-msg">Сообщение</label></div>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+      <button class="btn" type="submit">Отправить</button>
+      <p id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
 </section>
 </main>
 
 <footer class="site-footer">
-  <p>© <span id="year"></span> Дмитрий Балух</p>
-  <p><a href="mailto:hello@example.com">young@balukh.ru</a> · <a href="tel:+46000000000">+7 952 221 5050</a></p>
+  <p>© <span id="year"></span> Алексей Вольский</p>
+  <p><a href="mailto:hello@example.com">hello@example.com</a> · <a href="tel:+46000000000">+46 00 000 00 00</a></p>
 </footer>
 
 <dialog id="modal" aria-labelledby="m-title">
@@ -103,6 +116,14 @@
   <h3 id="m-title"></h3>
   <p id="m-goal"></p>
   <ul id="m-tags" class="tags" aria-label="Теги"></ul>
+</dialog>
+<dialog id="calc" class="calc" aria-labelledby="calc-title">
+  <button class="close" aria-label="Закрыть окно">×</button>
+  <h3 id="calc-title">Рассчитать под вашу задачу</h3>
+  <div id="calc-rows" class="calc-rows"></div>
+  <div class="calc-total"><span>Итого</span><output id="calc-sum" aria-live="polite">0 ₽</output></div>
+  <div class="calc-actions"><button class="btn" id="calc-order" type="button">Заказать</button><button class="btn ghost" id="calc-save" type="button">Сохранить ТЗ</button></div>
+  <p id="calc-status" role="status" class="note">Выбор запоминается в браузере.</p>
 </dialog>
 <script src="script.js"></script>
 </body>
