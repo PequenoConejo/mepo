@@ -22,20 +22,35 @@
 
 <main>
 <section id="home" class="hero" aria-labelledby="hero-title">
-  <div class="hero-video">
-    <!-- Замените assets/hero.mp4 и hero-poster.jpg на свои файлы -->
-    <video autoplay muted loop playsinline preload="metadata" poster="assets/placeholder.svg" aria-hidden="true" tabindex="-1">
-      <source src="assets/hero.mp4" type="video/mp4">
-    </video>
+  <div class="hero-stage">
+    <!-- Перечислите свои клипы в data-clips (muted, 3–6 сек, до 2 МБ каждый) -->
+    <div class="hero-mosaic" id="mosaic" aria-hidden="true" data-clips="assets/clip1.mp4,assets/clip2.mp4,assets/clip3.mp4,assets/clip4.mp4,assets/clip5.mp4,assets/clip6.mp4"></div>
+    <div class="hero-title"><h1 id="hero-title"><i class="rec" aria-hidden="true"></i>VOLSKY FILM</h1></div>
   </div>
   <div class="hero-text">
-    <h1 id="hero-title">Видео, которое запоминают после просмотра</h1>
+    <p class="tagline">Видео, которое запоминают после просмотра</p>
     <p>Снимаю мероприятия, рилсы и имиджевые ролики. От идеи до готового монтажа — за 3–7 дней.</p>
     <div class="cta">
       <a class="btn" href="#portfolio">Посмотреть портфолио</a>
       <a class="btn ghost" href="#contact">Заказать звонок</a>
     </div>
   </div>
+</section>
+
+<section id="process" class="section" aria-labelledby="pc-title">
+  <h2 id="pc-title">Как это работает</h2>
+  <!-- Цифры — примеры, замените на свои -->
+  <div class="stats">
+    <div class="stat"><b data-count="8">8</b><span>лет в кадре</span></div>
+    <div class="stat"><b data-count="300" data-suffix="+">300+</b><span>проектов</span></div>
+    <div class="stat"><b data-count="5">5</b><span>дней — средний срок</span></div>
+  </div>
+  <ol class="steps">
+    <li class="step"><span class="n">01</span><b>Бриф</b><small>Обсуждаем задачу и бюджет</small></li>
+    <li class="step"><span class="n">02</span><b>Съёмка</b><small>Приезжаем с оборудованием</small></li>
+    <li class="step"><span class="n">03</span><b>Монтаж</b><small>Звук, цвет, графика</small></li>
+    <li class="step"><span class="n">04</span><b>Релиз</b><small>Сдача и правки</small></li>
+  </ol>
 </section>
 
 <section id="portfolio" class="section" aria-labelledby="pf-title">

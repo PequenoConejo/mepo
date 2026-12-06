@@ -14,8 +14,6 @@
   nav.addEventListener('click', e => { if (e.target.tagName === 'A') { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
 
   // Фоновое видео: не запускаем при reduce-motion
-  const hv = $('.hero-video video');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) hv.removeAttribute('autoplay'), hv.pause();
 
   // Фильтрация
   const cards = $$('.card');
@@ -154,4 +152,57 @@
     a.download = 'tz-syomka.txt'; a.click(); URL.revokeObjectURL(a.href);
     $('#calc-status').textContent = 'ТЗ сохранено в файл и запомнено в браузере.';
   });
+})();
+
+// ===== Мозаика в шапке, reveal, счётчики =====
+(() => {
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const m = document.getElementById('mosaic');
+  let mobile = null, visible = true;
+  const vids = () => [...m.querySelectorAll('video')];
+  const play = () => vids().forEach(v => visible && !reduce ? v.play().catch(() => {}) : v.pause());
+
+  function build() {
+    mobile = matchMedia('(max-width:760px)').matches;
+    const cols = mobile ? 6 : 12, rows = mobile ? 8 : 6;
+    m.style.setProperty('--cols', cols); m.style.setProperty('--rows', rows);
+    m.replaceChildren();
+    const clips = m.dataset.clips.split(',').map(s => s.trim()).filter(Boolean).sort(() => Math.random() - .5);
+    let area = cols * rows, i = 0;
+    while (area > 0 && i < 24) {
+      const w = rnd(2, mobile ? 3 : 4), h = rnd(1, 3), t = document.createElement('div');
+      area -= w * h;
+      t.className = 'tile';
+      t.style.cssText = `grid-column:span ${w};grid-row:span ${h};--d:${i * 70}ms`;
+      if (i % 5 === 3) { t.classList.add('block'); t.style.background = (i % 2 ? '#e11d2e' : 'var(--accent)'); }
+      else {
+        const v = document.createElement('video');
+        Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'metadata', poster: 'assets/placeholder.svg', tabIndex: -1 });
+        if (clips.length) v.src = clips[i % clips.length];
+        t.append(v); if (i % 3 === 0) t.classList.add('tint');
+      }
+      m.append(t); i++;
+    }
+    play();
+  }
+  build();
+  addEventListener('resize', () => { if (matchMedia('(max-width:760px)').matches !== mobile) build(); });
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; play(); }).observe(m);
+
+  // Плавное появление блоков
+  document.querySelectorAll('.plan,.step,.stat').forEach(el => {
+    el.classList.add('reveal'); el.style.setProperty('--i', [...el.parentNode.children].indexOf(el));
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    const n = e.target.querySelector('[data-count]');
+    if (n && !reduce) {
+      const to = +n.dataset.count, suf = n.dataset.suffix || '', t0 = performance.now();
+      const tick = t => { const p = Math.min(1, (t - t0) / 1200); n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suf; if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
+  }), { threshold: .3 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 })();
