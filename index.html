@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Алексей Вольский — видеограф</title>
+<title>2.АКТ — видеопродакшен</title>
 <meta name="description" content="Съёмка мероприятий, рилсы и имиджевые ролики. Портфолио, цены, контакты.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@
 <body>
 <a class="skip" href="#portfolio">К портфолио</a>
 <header class="site-header">
-  <a class="logo" href="#home" aria-label="На главную"><i class="rec" aria-hidden="true"></i>Вольский<span>.film</span></a>
+  <a class="logo" href="#home" aria-label="На главную"><i class="rec" aria-hidden="true"></i>2<span>.</span>АКТ</a>
   <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span></button>
   <nav id="nav" aria-label="Основная навигация">
     <a href="#home">Домой</a><a href="#portfolio">Портфолио</a><a href="#pricing">Прайс</a><a href="#contact">Контакты</a><a href="#about">О себе</a>
@@ -25,15 +25,18 @@
   <div class="hero-stage">
     <!-- Перечислите свои клипы в data-clips (muted, 3–6 сек, до 2 МБ каждый) -->
     <div class="hero-mosaic" id="mosaic" aria-hidden="true" data-clips="assets/clip1.mp4,assets/clip2.mp4,assets/clip3.mp4,assets/clip4.mp4,assets/clip5.mp4,assets/clip6.mp4"></div>
-    <div class="hero-title"><h1 id="hero-title"><i class="rec" aria-hidden="true"></i>VOLSKY FILM</h1></div>
+    <div class="hero-title"><h1 id="hero-title"><i class="rec" aria-hidden="true"></i>2.АКТ</h1>
+      <div class="cta">
+        <a class="btn" href="#portfolio">Работы</a>
+        <button class="btn ghost" type="button" data-open-calc>Рассчитать стоимость съёмки</button>
+        <button class="btn ghost" type="button" data-order="call">Заказать звонок</button>
+      </div></div>
   </div>
+  <!-- Логотипы партнёров: замените .logo-ph на <img src="assets/logos/name.svg" alt="Название"> -->
+  <div class="marquee" aria-label="Нам доверяют"><div class="track"><span class="logo-ph" role="img" aria-label="Логотип партнёра" style="width:130px"></span><span class="logo-ph" role="img" aria-label="Логотип партнёра" style="width:96px"></span><span class="logo-ph" role="img" aria-label="Логотип партнёра" style="width:150px"></span><span class="logo-ph" role="img" aria-label="Логотип партнёра" style="width:110px"></span><span class="logo-ph" role="img" aria-label="Логотип партнёра" style="width:124px"></span><span class="logo-ph" role="img" aria-label="Логотип партнёра" style="width:90px"></span><span class="logo-ph" role="img" aria-label="Логотип партнёра" style="width:140px"></span></div></div>
   <div class="hero-text">
     <p class="tagline">Видео, которое запоминают после просмотра</p>
     <p>Снимаю мероприятия, рилсы и имиджевые ролики. От идеи до готового монтажа — за 3–7 дней.</p>
-    <div class="cta">
-      <a class="btn" href="#portfolio">Посмотреть портфолио</a>
-      <a class="btn ghost" href="#contact">Заказать звонок</a>
-    </div>
   </div>
 </section>
 
@@ -81,7 +84,7 @@
     <article class="plan featured"><h3>Мероприятие</h3><p class="price">от 40 000 ₽</p><ul><li>Съёмка до 6 часов</li><li>Хайлайт 2–3 минуты</li><li>Цветокоррекция</li><li>Готовность за 5 дней</li></ul><button class="btn" type="button" data-order="event">Заказать</button></article>
     <article class="plan"><h3>Имиджевый ролик</h3><p class="price">от 90 000 ₽</p><ul><li>Сценарий и раскадровка</li><li>1–2 съёмочных дня</li><li>Дрон, графика, звук</li></ul><button class="btn ghost" type="button" data-order="brand">Заказать</button></article>
   </div>
-  <p class="calc-cta"><button class="btn" id="calc-open" type="button">Рассчитать под вашу задачу</button></p>
+  <p class="calc-cta"><button class="btn" id="calc-open" data-open-calc type="button">Рассчитать под вашу задачу</button></p>
 </section>
 
 <section id="about" class="section" aria-labelledby="ab-title">
@@ -90,7 +93,7 @@
     <div><h2 id="ab-title">О себе</h2>
     <p>Я Алексей, видеограф из Стокгольма. Снимаю уже 8 лет: от камерных историй до корпоративных событий на тысячу гостей.</p>
     <p>Работаю на кинокамерах, свет и звук привожу свои. С клиентом обсуждаем задачу заранее, чтобы на съёмке не было сюрпризов.</p>
-    <ul class="facts"><li>Работаю по договору</li><li>По запросу — акт выполненных работ и чек</li><li>Свои камеры, свет и звук</li></ul></div>
+    <ul class="facts"><li>Работаю по договору — <a class="doc-link" href="assets/dogovor-primer.pdf" download>пример типового договора</a></li><li>По запросу — акт выполненных работ и чек</li><li>Свои камеры, свет и звук</li></ul></div>
   </div>
 </section>
 
@@ -101,6 +104,8 @@
       <h2 id="ct-title">Контакты</h2>
       <p class="lead">Опишите задачу — отвечу в течение дня.</p>
       <ul class="facts"><li><a href="mailto:hello@example.com">hello@example.com</a></li><li><a href="tel:+46000000000">+46 00 000 00 00</a></li></ul>
+      <!-- Замените YOUR_USERNAME на свой ник в Telegram -->
+      <div class="cta"><a class="btn" href="https://t.me/YOUR_USERNAME" target="_blank" rel="noopener">Написать в Telegram</a><button class="btn ghost" type="button" data-order="call">Заказать звонок</button></div>
     </aside>
     <!-- Замените YOUR_FORM_ID на свой endpoint (Formspree/Getform/Netlify Forms) -->
     <form id="contact-form" class="fancy" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-netlify="true" name="contact">
@@ -121,7 +126,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>© <span id="year"></span> Алексей Вольский</p>
+  <p>© <span id="year"></span> 2.АКТ</p>
   <p><a href="mailto:hello@example.com">hello@example.com</a> · <a href="tel:+46000000000">+46 00 000 00 00</a></p>
 </footer>
 

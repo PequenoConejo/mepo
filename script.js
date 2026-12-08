@@ -85,7 +85,7 @@
   calc.addEventListener('click', e => { if (e.target === calc) calc.close(); });
 
   // Предзаполнение формы
-  const TPL = { reel: 'Привет! Хочу заказать рилс на тему: ', event: 'Привет! Хочу заказать съёмку мероприятия: ', brand: 'Привет! Хочу заказать имиджевый ролик для: ' };
+  const TPL = { call: 'Привет! Прошу перезвонить мне. Удобное время: ', reel: 'Привет! Хочу заказать рилс на тему: ', event: 'Привет! Хочу заказать съёмку мероприятия: ', brand: 'Привет! Хочу заказать имиджевый ролик для: ' };
   const form = $('#contact-form'), msg = $('#f-msg');
   function prefill(key, text) {
     $$('input[name=topic]').forEach(r => r.checked = r.dataset.key === key);
@@ -144,7 +144,7 @@
     state[t] = e.target.checked; render(); $(`[data-toggle=${t}]`).focus();
   });
   const summary = () => 'Расчёт съёмки:\n' + ITEMS.filter(it => qty(it)).map(it => `— ${it.name}: ${qty(it)} × ${rub(it.price)} = ${rub(it.price * qty(it))}`).join('\n') + `\nИтого: ${rub(total())}`;
-  $('#calc-open').addEventListener('click', () => { render(); calc.showModal(); });
+  $$('[data-open-calc]').forEach(b => b.addEventListener('click', () => { render(); calc.showModal(); }));
   $('#calc-order').addEventListener('click', () => { calc.close(); prefill(null, 'Привет! Хочу заказать съёмку.\n' + summary().replace('Расчёт съёмки:\n', 'Мой расчёт:\n') + '\n\nДетали: '); });
   $('#calc-save').addEventListener('click', () => {
     const a = document.createElement('a');
@@ -165,24 +165,28 @@
 
   function build() {
     mobile = matchMedia('(max-width:760px)').matches;
-    const cols = mobile ? 6 : 12, rows = mobile ? 8 : 6;
-    m.style.setProperty('--cols', cols); m.style.setProperty('--rows', rows);
-    m.replaceChildren();
+    const cols = mobile ? 2 : 3, rows = mobile ? 3 : 2, base = mobile ? .55 : .45;
+    const zones = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) zones.push([c, r]);
+    zones.sort(() => Math.random() - .5);
+    const n = rnd(4, 5);
     const clips = m.dataset.clips.split(',').map(s => s.trim()).filter(Boolean).sort(() => Math.random() - .5);
-    let area = cols * rows, i = 0;
-    while (area > 0 && i < 24) {
-      const w = rnd(2, mobile ? 3 : 4), h = rnd(1, 3), t = document.createElement('div');
-      area -= w * h;
+    m.replaceChildren();
+    for (let i = 0; i < n; i++) {
+      const [c, r] = zones[i], zw = 100 / cols, zh = 100 / rows;
+      const w = zw * (base + Math.random() * .3), h = zh * (base + Math.random() * .3);
+      const x = c * zw + (zw - w) * (.1 + Math.random() * .8), y = r * zh + (zh - h) * (.1 + Math.random() * .8);
+      const t = document.createElement('div');
       t.className = 'tile';
-      t.style.cssText = `grid-column:span ${w};grid-row:span ${h};--d:${i * 70}ms`;
-      if (i % 5 === 3) { t.classList.add('block'); t.style.background = (i % 2 ? '#e11d2e' : 'var(--accent)'); }
+      t.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%;--d:${i * 120}ms;--f:${rnd(6, 10)}s`;
+      if (i === n - 1) { t.classList.add('block'); t.style.background = Math.random() < .5 ? 'var(--accent)' : '#fff'; }
       else {
         const v = document.createElement('video');
         Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'metadata', poster: 'assets/placeholder.svg', tabIndex: -1 });
         if (clips.length) v.src = clips[i % clips.length];
-        t.append(v); if (i % 3 === 0) t.classList.add('tint');
+        t.append(v); if (i % 2 === 0) t.classList.add('tint');
       }
-      m.append(t); i++;
+      m.append(t);
     }
     play();
   }
@@ -205,4 +209,10 @@
     }
   }), { threshold: .3 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+
+// Бегущая строка: дублируем логотипы для бесшовной петли
+(() => {
+  const t = document.querySelector('.track'); if (!t) return;
+  [...t.children].forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.removeAttribute('role'); c.removeAttribute('aria-label'); t.append(c); });
 })();
