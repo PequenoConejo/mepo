@@ -99,9 +99,9 @@ form.fancy.pulse{animation:glow 1.4s}
 .crow{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .crow small{display:block;color:var(--muted)}
 .crow .cprice{min-width:92px;text-align:right;font-weight:700}
-.step{display:flex;align-items:center;gap:8px}
-.step button{width:36px;height:36px;border-radius:50%;border:1px solid var(--accent);background:transparent;color:var(--ac-t);font-size:1.2rem;cursor:pointer}
-.step button:disabled{opacity:.35;cursor:default}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid var(--accent);background:transparent;color:var(--ac-t);font-size:1.2rem;cursor:pointer}
+.qty button:disabled{opacity:.35;cursor:default}
 .crow input[type=checkbox]{width:24px;height:24px;accent-color:var(--ac-t)}
 .calc-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:14px;border-top:2px solid var(--rec);font-size:1.2rem;font-weight:800}
 .calc-total output{font-size:1.8rem;color:var(--ac-t)}
@@ -200,3 +200,6 @@ h2::after,.step::before{background:linear-gradient(90deg,var(--accent),#fff)}
 .logo-ph{display:block;height:40px;border-radius:8px;background:#fff}
 @keyframes marq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}}
+
+.logo b{font:inherit;letter-spacing:0}.logo b span{color:var(--ac-t)}
+.hero-title .btn{pointer-events:auto}

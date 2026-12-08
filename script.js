@@ -124,7 +124,7 @@
       const q = qty(it);
       let ctl = '';
       if (it.type === 'fixed') ctl = `<span>× 1</span>`;
-      if (it.type === 'step') ctl = `<span class="step"><button type="button" data-step="-1" aria-label="Убрать: ${it.name}" ${q <= 0 ? 'disabled' : ''}>−</button><output>${q}</output><button type="button" data-step="1" aria-label="Добавить: ${it.name}" ${q >= it.max ? 'disabled' : ''}>+</button></span>`;
+      if (it.type === 'step') ctl = `<span class="qty"><button type="button" data-step="-1" aria-label="Убрать: ${it.name}" ${q <= 0 ? 'disabled' : ''}>−</button><output>${q}</output><button type="button" data-step="1" aria-label="Добавить: ${it.name}" ${q >= it.max ? 'disabled' : ''}>+</button></span>`;
       if (it.type === 'toggle') ctl = `<input type="checkbox" data-toggle="${it.id}" aria-label="${it.name}" ${state[it.id] ? 'checked' : ''}>`;
       const note = it.note ? `<small>${it.note}</small>` : '';
       return `<div class="crow" data-id="${it.id}"><div>${it.name}${note}</div>${ctl}<span class="cprice">${rub(it.price * q)}</span></div>`;
@@ -165,11 +165,11 @@
 
   function build() {
     mobile = matchMedia('(max-width:760px)').matches;
-    const cols = mobile ? 2 : 3, rows = mobile ? 3 : 2, base = mobile ? .55 : .45;
+    const cols = mobile ? 2 : 4, rows = mobile ? 3 : 2, base = mobile ? .55 : .5;
     const zones = [];
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) zones.push([c, r]);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (mobile ? r !== 1 : (c === 0 || c === 3)) zones.push([c, r]); // центр свободен под название
     zones.sort(() => Math.random() - .5);
-    const n = rnd(4, 5);
+    const n = zones.length; // 4 плитки по углам, середина свободна
     const clips = m.dataset.clips.split(',').map(s => s.trim()).filter(Boolean).sort(() => Math.random() - .5);
     m.replaceChildren();
     for (let i = 0; i < n; i++) {
